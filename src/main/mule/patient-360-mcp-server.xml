@@ -1,0 +1,629 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:mcp="http://www.mulesoft.org/schema/mule/mcp"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/mcp http://www.mulesoft.org/schema/mule/mcp/current/mule-mcp.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+
+	<!-- MCP Tool Flow: Get Patient Record -->
+	<flow name="getPatientRecordTool">
+		<mcp:tool-listener config-ref="MCP_Server_config" name="get_patient_record">
+			<mcp:description><![CDATA[Retrieve a comprehensive patient record including demographics, conditions, medications, allergies, vital signs, care team, and insurance information]]></mcp:description>
+			<mcp:parameters-schema><![CDATA[
+				{
+					"$schema": "# SECURITY: Remote schema removed (http://json-schema.org/draft-07/schema#)",
+					"type": "object",
+					"properties": {
+						"patient_id": {
+							"type": "string",
+							"description": "Unique patient identifier (e.g., MRN or system ID)"
+						}
+					},
+					"required": ["patient_id"]
+				}
+			]]></mcp:parameters-schema>
+			<mcp:responses>
+				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+			</mcp:responses>
+		</mcp:tool-listener>
+
+		<logger level="INFO"
+			message="Getting patient record for patient ID: #[payload.patient_id]" />
+
+		<ee:transform doc:name="Build Patient Record Response">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	success: true,
+	timestamp: now(),
+	patient: {
+		name: "Maria Elena Gonzalez",
+		dateOfBirth: "1982-07-22",
+		age: 41,
+		mrn: "MRN-789456123",
+		ssn: "XXX-XX-4567",
+		address: {
+			street: "1247 Oak Street",
+			city: "San Francisco",
+			state: "CA",
+			zipCode: "94102"
+		},
+		phone: "(415) 555-0198",
+		email: "maria.gonzalez@email.com",
+		emergencyContact: {
+			name: "Carlos Gonzalez (Husband)",
+			phone: "(415) 555-0199",
+			relationship: "Spouse"
+		},
+		conditions: [
+			{
+				condition: "Type 1 Diabetes Mellitus",
+				diagnosisDate: "2008-03-15",
+				icd10: "E10.9",
+				status: "Active"
+			},
+			{
+				condition: "Generalized Anxiety Disorder",
+				diagnosisDate: "2019-11-20",
+				icd10: "F41.1",
+				status: "Active"
+			},
+			{
+				condition: "Diabetic Retinopathy",
+				diagnosisDate: "2021-06-08",
+				icd10: "E10.319",
+				status: "Stable"
+			}
+		],
+		currentMedications: [
+			{
+				medication: "Insulin Lispro (Humalog)",
+				dosage: "Variable units based on carb ratio",
+				frequency: "With meals (TID)",
+				route: "Subcutaneous injection",
+				prescriber: "Dr. Sarah Chen, Endocrinologist"
+			},
+			{
+				medication: "Insulin Glargine (Lantus)",
+				dosage: "22 units",
+				frequency: "Once daily at bedtime",
+				route: "Subcutaneous injection",
+				prescriber: "Dr. Sarah Chen, Endocrinologist"
+			},
+			{
+				medication: "Sertraline (Zoloft)",
+				dosage: "75mg",
+				frequency: "Once daily in morning",
+				route: "Oral",
+				prescriber: "Dr. Michael Torres, Psychiatrist"
+			},
+			{
+				medication: "Metoprolol",
+				dosage: "25mg",
+				frequency: "Twice daily",
+				route: "Oral",
+				prescriber: "Dr. Lisa Park, Cardiologist"
+			}
+		],
+		allergies: [
+			{
+				allergen: "Penicillin",
+				reaction: "Severe rash, hives",
+				severity: "Severe"
+			},
+			{
+				allergen: "Shellfish",
+				reaction: "Anaphylaxis",
+				severity: "Life-threatening"
+			}
+		],
+		vitalSigns: {
+			lastRecorded: "2024-03-20T09:30:00Z",
+			bloodPressure: "128/82 mmHg",
+			heartRate: "72 bpm",
+			temperature: "98.6°F",
+			weight: "145 lbs",
+			height: "5'4\"",
+			bmi: 24.9
+		},
+		lastVisit: {
+			date: "2024-03-15",
+			provider: "Dr. Sarah Chen",
+			visitType: "Endocrinology Follow-up",
+			reason: "Diabetes management and A1C review"
+		},
+		careTeam: [
+			{
+				provider: "Dr. Sarah Chen",
+				specialty: "Endocrinology",
+				role: "Primary Diabetes Care"
+			},
+			{
+				provider: "Dr. Michael Torres",
+				specialty: "Psychiatry",
+				role: "Mental Health"
+			},
+			{
+				provider: "Dr. Lisa Park",
+				specialty: "Cardiology",
+				role: "Cardiac Risk Management"
+			},
+			{
+				provider: "Jennifer Martinez, CDE",
+				specialty: "Diabetes Education",
+				role: "Patient Education & Support"
+			}
+		],
+		insurance: {
+			primary: "Blue Cross Blue Shield",
+			memberId: "BCS789456123",
+			groupNumber: "GRP001",
+			copay: "$25"
+		}
+	}
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+
+	<!-- MCP Tool Flow: Update Patient Record -->
+	<flow name="updatePatientRecordTool">
+		<mcp:tool-listener config-ref="MCP_Server_config" name="update_patient_record">
+			<mcp:description><![CDATA[Update a specific field on a patient record in the EHR system]]></mcp:description>
+			<mcp:parameters-schema><![CDATA[
+				{
+					"$schema": "# SECURITY: Remote schema removed (http://json-schema.org/draft-07/schema#)",
+					"type": "object",
+					"properties": {
+						"patient_id": {
+							"type": "string",
+							"description": "Unique patient identifier (e.g., MRN or system ID)"
+						},
+						"field": {
+							"type": "string",
+							"description": "Field to update (e.g., allergies, medications, conditions)"
+						},
+						"value": {
+							"type": "string",
+							"description": "New value for the field"
+						}
+					},
+					"required": ["patient_id", "field", "value"]
+				}
+			]]></mcp:parameters-schema>
+			<mcp:responses>
+				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+			</mcp:responses>
+		</mcp:tool-listener>
+
+		<logger level="INFO"
+			message="Updating patient record - ID: #[payload.patient_id], Field: #[payload.field], Value: #[payload.value]" />
+
+		<ee:transform doc:name="Build Update Response">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	success: true,
+	message: "Maria Gonzalez's patient record updated successfully in Epic EHR",
+	timestamp: now(),
+	updated: {
+		patientName: "Maria Elena Gonzalez",
+		patientId: "MRN-789456123",
+		field: payload.field,
+		newValue: payload.value,
+		updatedBy: "MCP Healthcare Server",
+		epicTransactionId: "EPIC-TXN-" ++ (random() * 10000 + 10000) as Number as String {format: "0"},
+		auditTrail: {
+			userId: "mcp_service",
+			workstation: "MCP-SERVER-001",
+			timestamp: now()
+		}
+	}
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+
+	<!-- MCP Tool Flow: Get Glucose Readings -->
+	<flow name="getGlucoseReadingsTool">
+		<mcp:tool-listener config-ref="MCP_Server_config" name="get_glucose_readings">
+			<mcp:description><![CDATA[Retrieve continuous glucose monitor (CGM) readings for a patient, including trend data, summary statistics, and clinical notes]]></mcp:description>
+			<mcp:parameters-schema><![CDATA[
+				{
+					"$schema": "# SECURITY: Remote schema removed (http://json-schema.org/draft-07/schema#)",
+					"type": "object",
+					"properties": {
+						"patient_id": {
+							"type": "string",
+							"description": "Unique patient identifier (e.g., MRN or system ID)"
+						},
+						"time_range": {
+							"type": "string",
+							"description": "Time range for readings (e.g., 24h, 12h, 6h)",
+							"default": "24h"
+						}
+					},
+					"required": ["patient_id"]
+				}
+			]]></mcp:parameters-schema>
+			<mcp:responses>
+				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+			</mcp:responses>
+		</mcp:tool-listener>
+
+		<logger level="INFO"
+			message="Getting glucose readings for patient ID: #[payload.patient_id] over #[payload.time_range default '24h']" />
+
+		<ee:transform doc:name="Build Glucose Readings Response">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+var timeRange = payload.time_range default "24h"
+var mariaReadings = [
+	{value: 142, unit: "mg/dL", status: "normal", trend: "stable", hoursAgo: 1},
+	{value: 189, unit: "mg/dL", status: "high", trend: "rising", hoursAgo: 2},
+	{value: 165, unit: "mg/dL", status: "elevated", trend: "falling", hoursAgo: 3},
+	{value: 98, unit: "mg/dL", status: "normal", trend: "stable", hoursAgo: 4},
+	{value: 156, unit: "mg/dL", status: "elevated", trend: "rising", hoursAgo: 5},
+	{value: 134, unit: "mg/dL", status: "normal", trend: "falling", hoursAgo: 6},
+	{value: 78, unit: "mg/dL", status: "low", trend: "falling", hoursAgo: 7},
+	{value: 92, unit: "mg/dL", status: "normal", trend: "rising", hoursAgo: 8},
+	{value: 203, unit: "mg/dL", status: "high", trend: "rising", hoursAgo: 9},
+	{value: 167, unit: "mg/dL", status: "elevated", trend: "falling", hoursAgo: 10},
+	{value: 145, unit: "mg/dL", status: "normal", trend: "stable", hoursAgo: 11},
+	{value: 112, unit: "mg/dL", status: "normal", trend: "stable", hoursAgo: 12}
+]
+---
+{
+	success: true,
+	patient: {
+		name: "Maria Elena Gonzalez",
+		patientId: "MRN-789456123",
+		cgmDevice: "Dexcom G7",
+		deviceId: "DXC-4456789"
+	},
+	timeRange: timeRange,
+	timestamp: now(),
+	summary: {
+		totalReadings: sizeOf(mariaReadings),
+		averageGlucose: sum(mariaReadings.value) / sizeOf(mariaReadings),
+		targetRange: "80-140 mg/dL",
+		timeInRange: "67%",
+		alerts: {
+			highReadings: sizeOf(mariaReadings filter ($.status == "high")),
+			lowReadings: sizeOf(mariaReadings filter ($.status == "low")),
+			elevatedReadings: sizeOf(mariaReadings filter ($.status == "elevated"))
+		},
+		glycemicVariability: "Moderate",
+		estimatedA1c: "7.2%"
+	},
+	readings: mariaReadings map {
+		timestamp: (now() - ("PT" ++ $.hoursAgo ++ "H") as Period),
+		value: $.value,
+		unit: $.unit,
+		status: $.status,
+		trend: $.trend,
+		notes: if ($.status == "high") "Post-meal spike detected"
+			  else if ($.status == "low") "Potential hypoglycemia - monitor closely"
+			  else "Within acceptable range"
+	}
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+
+	<!-- MCP Tool Flow: Get Medication List -->
+	<flow name="getMedicationListTool">
+		<mcp:tool-listener config-ref="MCP_Server_config" name="get_medication_list">
+			<mcp:description><![CDATA[Retrieve the active medication list for a patient, including dosage, prescriber details, pharmacy information, and adherence metrics]]></mcp:description>
+			<mcp:parameters-schema><![CDATA[
+				{
+					"$schema": "# SECURITY: Remote schema removed (http://json-schema.org/draft-07/schema#)",
+					"type": "object",
+					"properties": {
+						"patient_id": {
+							"type": "string",
+							"description": "Unique patient identifier (e.g., MRN or system ID)"
+						}
+					},
+					"required": ["patient_id"]
+				}
+			]]></mcp:parameters-schema>
+			<mcp:responses>
+				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+			</mcp:responses>
+		</mcp:tool-listener>
+
+		<logger level="INFO"
+			message="Getting medication list for patient ID: #[payload.patient_id]" />
+
+		<ee:transform doc:name="Build Medication List Response">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+---
+{
+	success: true,
+	patient: {
+		name: "Maria Elena Gonzalez",
+		mrn: "MRN-789456123"
+	},
+	timestamp: now(),
+	totalMedications: 4,
+	medications: [
+		{
+			medication: "Insulin Lispro",
+			brandName: "Humalog",
+			genericName: "Insulin Lispro",
+			dosage: "Variable units (1:15 carb ratio)",
+			strength: "100 units/mL",
+			frequency: "With meals (3x daily)",
+			route: "Subcutaneous injection",
+			prescriber: {
+				name: "Dr. Sarah Chen",
+				npi: "1234567890",
+				specialty: "Endocrinology"
+			},
+			pharmacy: {
+				name: "UCSF Specialty Pharmacy",
+				phone: "(415) 353-2424"
+			},
+			prescription: {
+				rxNumber: "RX-7891234",
+				dateWritten: "2024-02-15",
+				daysSupply: 30,
+				refillsRemaining: 5,
+				lastFilled: "2024-03-08",
+				nextRefillDue: "2024-04-07"
+			},
+			indication: "Type 1 Diabetes - Mealtime insulin",
+			instructions: "Inject 15 minutes before meals. Adjust based on carbohydrate intake and blood glucose.",
+			sideEffects: ["Hypoglycemia", "Weight gain", "Injection site reactions"]
+		},
+		{
+			medication: "Insulin Glargine",
+			brandName: "Lantus",
+			genericName: "Insulin Glargine",
+			dosage: "22 units",
+			strength: "100 units/mL",
+			frequency: "Once daily at bedtime",
+			route: "Subcutaneous injection",
+			prescriber: {
+				name: "Dr. Sarah Chen",
+				npi: "1234567890",
+				specialty: "Endocrinology"
+			},
+			pharmacy: {
+				name: "UCSF Specialty Pharmacy",
+				phone: "(415) 353-2424"
+			},
+			prescription: {
+				rxNumber: "RX-7891235",
+				dateWritten: "2024-02-15",
+				daysSupply: 30,
+				refillsRemaining: 5,
+				lastFilled: "2024-03-08",
+				nextRefillDue: "2024-04-07"
+			},
+			indication: "Type 1 Diabetes - Basal insulin",
+			instructions: "Inject at same time each evening. Do not mix with other insulins.",
+			sideEffects: ["Hypoglycemia", "Weight gain", "Injection site reactions"]
+		},
+		{
+			medication: "Sertraline",
+			brandName: "Zoloft",
+			genericName: "Sertraline HCl",
+			dosage: "75mg",
+			strength: "25mg tablets",
+			frequency: "Once daily in morning",
+			route: "Oral",
+			prescriber: {
+				name: "Dr. Michael Torres",
+				npi: "0987654321",
+				specialty: "Psychiatry"
+			},
+			pharmacy: {
+				name: "Walgreens Pharmacy #4578",
+				phone: "(415) 555-0123"
+			},
+			prescription: {
+				rxNumber: "RX-5556789",
+				dateWritten: "2024-01-20",
+				daysSupply: 90,
+				refillsRemaining: 3,
+				lastFilled: "2024-03-01",
+				nextRefillDue: "2024-05-30"
+			},
+			indication: "Generalized Anxiety Disorder",
+			instructions: "Take with or without food. May take 4-6 weeks for full effect.",
+			sideEffects: ["Nausea", "Headache", "Drowsiness", "Dry mouth"]
+		},
+		{
+			medication: "Metoprolol",
+			brandName: "Lopressor",
+			genericName: "Metoprolol Tartrate",
+			dosage: "25mg",
+			strength: "25mg tablets",
+			frequency: "Twice daily",
+			route: "Oral",
+			prescriber: {
+				name: "Dr. Lisa Park",
+				npi: "1122334455",
+				specialty: "Cardiology"
+			},
+			pharmacy: {
+				name: "Walgreens Pharmacy #4578",
+				phone: "(415) 555-0123"
+			},
+			prescription: {
+				rxNumber: "RX-3334567",
+				dateWritten: "2024-02-28",
+				daysSupply: 90,
+				refillsRemaining: 4,
+				lastFilled: "2024-02-28",
+				nextRefillDue: "2024-05-28"
+			},
+			indication: "Hypertension management in diabetic patient",
+			instructions: "Take with meals. Do not stop suddenly without consulting doctor.",
+			sideEffects: ["Fatigue", "Dizziness", "Cold hands/feet"]
+		}
+	],
+	adherence: {
+		overallScore: 92,
+		insulinAdherence: 95,
+		oralMedAdherence: 89,
+		missedDoses: {
+			lastWeek: 1,
+			lastMonth: 3
+		},
+		notes: "Excellent adherence to insulin regimen. Occasional missed sertraline doses on weekends."
+	}
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+
+	<!-- MCP Tool Flow: Flag Clinical Alert -->
+	<flow name="flagClinicalAlertTool">
+		<mcp:tool-listener config-ref="MCP_Server_config" name="flag_clinical_alert">
+			<mcp:description><![CDATA[Flag a clinical alert for a patient, triggering notifications to the care team and generating recommended actions based on alert type and severity]]></mcp:description>
+			<mcp:parameters-schema><![CDATA[
+				{
+					"$schema": "# SECURITY: Remote schema removed (http://json-schema.org/draft-07/schema#)",
+					"type": "object",
+					"properties": {
+						"patient_id": {
+							"type": "string",
+							"description": "Unique patient identifier (e.g., MRN or system ID)"
+						},
+						"alert_type": {
+							"type": "string",
+							"description": "Type of alert",
+							"enum": ["high_glucose", "low_glucose", "medication_adherence", "vital_signs"]
+						},
+						"severity": {
+							"type": "string",
+							"description": "Severity level of the alert",
+							"enum": ["low", "medium", "high", "critical"]
+						}
+					},
+					"required": ["patient_id", "alert_type", "severity"]
+				}
+			]]></mcp:parameters-schema>
+			<mcp:responses>
+				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+			</mcp:responses>
+		</mcp:tool-listener>
+
+		<logger level="INFO"
+			message="Flagging clinical alert for patient ID: #[payload.patient_id] - #[payload.alert_type] (severity: #[payload.severity])" />
+
+		<ee:transform doc:name="Build Alert Response">
+			<ee:message>
+				<ee:set-payload><![CDATA[%dw 2.0
+output application/json
+var alertId = "MARIA-ALERT-" ++ (random() * 10000 + 10000) as Number as String {format: "0"}
+var alertMessages = {
+	"high_glucose": "Maria's glucose levels exceed target range (>180 mg/dL) - possible post-meal spike or insulin adjustment needed",
+	"low_glucose": "Maria's glucose levels below safe range (<70 mg/dL) - potential hypoglycemia requiring immediate attention",
+	"medication_adherence": "Maria's medication adherence concern detected - missed doses may affect diabetes control",
+	"vital_signs": "Maria's vital signs outside normal parameters - clinical assessment recommended"
+}
+---
+{
+	success: true,
+	alertId: alertId,
+	status: "ACTIVE",
+	timestamp: now(),
+	alert: {
+		patient: {
+			name: "Maria Elena Gonzalez",
+			mrn: "MRN-789456123"
+		},
+		alertType: payload.alert_type,
+		severity: payload.severity,
+		message: alertMessages[payload.alert_type] default "Clinical alert triggered for Maria",
+		priorityLevel: if (payload.severity == "critical") 1
+					  else if (payload.severity == "high") 2
+					  else if (payload.severity == "medium") 3
+					  else 4,
+		escalation: {
+			level1: "Nursing Staff",
+			level2: "Dr. Sarah Chen (Endocrinologist)",
+			level3: "On-call Physician"
+		},
+		notificationsSent: [
+			{
+				recipient: "Dr. Sarah Chen",
+				method: "Epic InBasket",
+				status: "delivered",
+				timestamp: now()
+			},
+			{
+				recipient: "Jennifer Martinez, CDE",
+				method: "Secure Message",
+				status: "delivered",
+				timestamp: now()
+			},
+			{
+				recipient: "ICU Nursing Station",
+				method: "Phone Alert",
+				status: "acknowledged",
+				timestamp: now()
+			}
+		],
+		recommendedActions: if (payload.alert_type == "high_glucose")
+			[
+				"Review Maria's recent carbohydrate intake and meal timing",
+				"Check insulin administration technique and timing",
+				"Consider temporary insulin dose adjustment",
+				"Monitor glucose levels every 2 hours",
+				"Contact endocrinology if levels remain >250 mg/dL"
+			]
+		else if (payload.alert_type == "low_glucose")
+			[
+				"Administer 15g fast-acting glucose if Maria is conscious",
+				"Recheck glucose in 15 minutes",
+				"If unconscious, administer glucagon injection",
+				"Review insulin dosing and meal timing",
+				"Schedule follow-up with diabetes educator"
+			]
+		else if (payload.alert_type == "medication_adherence")
+			[
+				"Schedule medication reconciliation appointment",
+				"Review barriers to adherence with Maria",
+				"Consider dosing schedule adjustment",
+				"Provide medication education reinforcement",
+				"Set up medication reminders/alarms"
+			]
+		else
+			[
+				"Perform comprehensive vital signs assessment",
+				"Review Maria's current symptoms",
+				"Consider adjusting current medications",
+				"Schedule urgent follow-up appointment"
+			],
+		followUp: {
+			required: true,
+			timeframe: if (payload.severity == "critical") "Immediate"
+					  else if (payload.severity == "high") "Within 2 hours"
+					  else if (payload.severity == "medium") "Within 24 hours"
+					  else "Within 72 hours",
+			assignedTo: "Dr. Sarah Chen"
+		}
+	}
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+	</flow>
+
+</mule>

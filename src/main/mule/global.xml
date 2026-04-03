@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns:mcp="http://www.mulesoft.org/schema/mule/mcp"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/mcp http://www.mulesoft.org/schema/mule/mcp/current/mule-mcp.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+
+	<!-- Configuration properties -->
+	<configuration-properties file="config.properties" doc:name="Configuration properties"/>
+
+	<!-- HTTP Listener Configuration for MCP Server -->
+	<http:listener-config name="HTTP_Listener_Config" doc:name="HTTP Listener config">
+		<http:listener-connection host="${http.listener.host}" port="${http.listener.port}" />
+	</http:listener-config>
+
+	<!-- MCP Server Configuration -->
+	<mcp:server-config doc:name="MCP Server config" name="MCP_Server_config" serverName="${mcp.server.name}" serverVersion="${mcp.server.version}">
+		<mcp:streamable-http-server-connection listenerConfig="HTTP_Listener_Config">
+			<mcp:session-handling />
+		</mcp:streamable-http-server-connection>
+	</mcp:server-config>
+
+</mule>

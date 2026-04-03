@@ -1,0 +1,75 @@
+{
+  "basicConstraints": 74,
+  "criticalExtensionOIDs": [
+    "Nam",
+    "Aliquam",
+    "lectus"
+  ],
+  "extendedKeyUsage": [
+    "felis",
+    "consectetur",
+    "elit"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "amet"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Burton",
+      "type": 49
+    }
+  ],
+  "issuerDN": {
+    "commonName": "molestie",
+    "name": "Cody"
+  },
+  "issuerUniqueID": [
+    false,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Albertine"
+  },
+  "keyUsage": [
+    false,
+    true
+  ],
+  "name": "Aida",
+  "nonCriticalExtensionOIDs": [
+    "risus",
+    "molestie",
+    "mi"
+  ],
+  "notAfter": "2021-04-29",
+  "notBefore": "2024-02-27",
+  "publicKey": {
+    "algorithm": "In",
+    "modulus": 40,
+    "params": 94,
+    "publicKey": "nunc"
+  },
+  "serialNumber": 45,
+  "serialNumberObject": {
+    "serialNumber": 54
+  },
+  "sigAlgName": "convallis",
+  "sigAlgOID": "ipsum",
+  "subjectAlternativeNames": [
+    {
+      "name": "Analisa",
+      "type": 17
+    }
+  ],
+  "subjectDN": {
+    "commonName": "justo",
+    "name": "Dale"
+  },
+  "subjectX500Principal": {
+    "name": "Carter"
+  },
+  "type": "consectetur",
+  "version": 19
+}
