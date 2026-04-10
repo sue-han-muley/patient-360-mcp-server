@@ -1,0 +1,74 @@
+{
+  "basicConstraints": 9,
+  "criticalExtensionOIDs": [
+    "sit",
+    "Lorem",
+    "dolor"
+  ],
+  "extendedKeyUsage": [
+    "Nam",
+    "consectetur"
+  ],
+  "extensions": [
+    {
+      "criticality": true,
+      "oid": "molestie"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alphonse",
+      "type": 35
+    }
+  ],
+  "issuerDN": {
+    "commonName": "ut",
+    "name": "Burton"
+  },
+  "issuerUniqueID": [
+    false,
+    true,
+    true
+  ],
+  "issuerX500Principal": {
+    "name": "Cole"
+  },
+  "keyUsage": [
+    false,
+    true
+  ],
+  "name": "Danial",
+  "nonCriticalExtensionOIDs": [
+    "In",
+    "faucibus"
+  ],
+  "notAfter": "2025-08-21",
+  "notBefore": "2021-07-02",
+  "publicKey": {
+    "algorithm": "sed",
+    "modulus": 5,
+    "params": 77,
+    "publicKey": "adipiscing"
+  },
+  "serialNumber": 15,
+  "serialNumberObject": {
+    "serialNumber": 46
+  },
+  "sigAlgName": "tempor",
+  "sigAlgOID": "dolor",
+  "subjectAlternativeNames": [
+    {
+      "name": "America",
+      "type": 45
+    }
+  ],
+  "subjectDN": {
+    "commonName": "ipsum",
+    "name": "Aisha"
+  },
+  "subjectX500Principal": {
+    "name": "Clint"
+  },
+  "type": "nisi",
+  "version": 43
+}

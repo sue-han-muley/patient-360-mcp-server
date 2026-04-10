@@ -1,0 +1,74 @@
+{
+  "basicConstraints": 7,
+  "criticalExtensionOIDs": [
+    "arcu",
+    "consectetur",
+    "ipsum"
+  ],
+  "extendedKeyUsage": [
+    "consectetur",
+    "Aliquam"
+  ],
+  "extensions": [
+    {
+      "criticality": false,
+      "oid": "a"
+    }
+  ],
+  "issuerAlternativeNames": [
+    {
+      "name": "Alex",
+      "type": 65
+    }
+  ],
+  "issuerDN": {
+    "commonName": "elit",
+    "name": "Adam"
+  },
+  "issuerUniqueID": [
+    false,
+    true,
+    false
+  ],
+  "issuerX500Principal": {
+    "name": "Anabel"
+  },
+  "keyUsage": [
+    true,
+    true
+  ],
+  "name": "Damian",
+  "nonCriticalExtensionOIDs": [
+    "ipsum",
+    "ut"
+  ],
+  "notAfter": "2023-04-24",
+  "notBefore": "2024-03-26",
+  "publicKey": {
+    "algorithm": "nibh",
+    "modulus": 93,
+    "params": 65,
+    "publicKey": "viverra"
+  },
+  "serialNumber": 63,
+  "serialNumberObject": {
+    "serialNumber": 61
+  },
+  "sigAlgName": "nunc",
+  "sigAlgOID": "tincidunt",
+  "subjectAlternativeNames": [
+    {
+      "name": "Agripina",
+      "type": 26
+    }
+  ],
+  "subjectDN": {
+    "commonName": "convallis",
+    "name": "An"
+  },
+  "subjectX500Principal": {
+    "name": "Carmen"
+  },
+  "type": "In",
+  "version": 66
+}

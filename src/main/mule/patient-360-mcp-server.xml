@@ -28,7 +28,28 @@ http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/
 				}
 			]]></mcp:parameters-schema>
 			<mcp:responses>
-				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+				<mcp:text-tool-response-content text="#[write({
+					success: payload.success,
+					timestamp: payload.timestamp,
+					patient: {
+						name: payload.patient.name,
+						dateOfBirth: payload.patient.dateOfBirth,
+						age: payload.patient.age,
+						mrn: payload.patient.mrn,
+						ssn: payload.patient.ssn,
+						address: payload.patient.address,
+						phone: payload.patient.phone,
+						email: payload.patient.email,
+						emergencyContact: payload.patient.emergencyContact,
+						conditions: payload.patient.conditions,
+						currentMedications: payload.patient.currentMedications,
+						allergies: payload.patient.allergies,
+						vitalSigns: payload.patient.vitalSigns,
+						lastVisit: payload.patient.lastVisit,
+						careTeam: payload.patient.careTeam,
+						insurance: payload.patient.insurance
+					}
+				}, 'application/json', {'indent': false})]" />
 			</mcp:responses>
 		</mcp:tool-listener>
 
@@ -175,7 +196,7 @@ output application/json
 
 	<!-- MCP Tool Flow: Update Patient Record -->
 	<flow name="updatePatientRecordTool">
-		<mcp:tool-listener config-ref="MCP_Server_config" name="update_patient_record">
+		<mcp:tool-listener config-ref="MCP_Server_config" name="update_patient_record" doc:name="Tool-listener">
 			<mcp:description><![CDATA[Update a specific field on a patient record in the EHR system]]></mcp:description>
 			<mcp:parameters-schema><![CDATA[
 				{
@@ -199,7 +220,24 @@ output application/json
 				}
 			]]></mcp:parameters-schema>
 			<mcp:responses>
-				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+				<mcp:text-tool-response-content text="#[write({
+					success: payload.success,
+					message: payload.message,
+					timestamp: payload.timestamp,
+					updated: {
+						patientName: payload.updated.patientName,
+						patientId: payload.updated.patientId,
+						field: payload.updated.field,
+						newValue: payload.updated.newValue,
+						updatedBy: payload.updated.updatedBy,
+						epicTransactionId: payload.updated.epicTransactionId,
+						auditTrail: {
+							userId: payload.updated.auditTrail.userId,
+							workstation: payload.updated.auditTrail.workstation,
+							timestamp: payload.updated.auditTrail.timestamp
+						}
+					}
+				}, 'application/json', {'indent': false})]"/>
 			</mcp:responses>
 		</mcp:tool-listener>
 
@@ -256,7 +294,27 @@ output application/json
 				}
 			]]></mcp:parameters-schema>
 			<mcp:responses>
-				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+				<mcp:text-tool-response-content text="#[write({
+					success: payload.success,
+					patient: {
+						name: payload.patient.name,
+						patientId: payload.patient.patientId,
+						cgmDevice: payload.patient.cgmDevice,
+						deviceId: payload.patient.deviceId
+					},
+					timeRange: payload.timeRange,
+					timestamp: payload.timestamp,
+					summary: {
+						totalReadings: payload.summary.totalReadings,
+						averageGlucose: payload.summary.averageGlucose,
+						targetRange: payload.summary.targetRange,
+						timeInRange: payload.summary.timeInRange,
+						alerts: payload.summary.alerts,
+						glycemicVariability: payload.summary.glycemicVariability,
+						estimatedA1c: payload.summary.estimatedA1c
+					},
+					readings: payload.readings
+				}, 'application/json', {'indent': false})]" />
 			</mcp:responses>
 		</mcp:tool-listener>
 
@@ -339,7 +397,23 @@ var mariaReadings = [
 				}
 			]]></mcp:parameters-schema>
 			<mcp:responses>
-				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+				<mcp:text-tool-response-content text="#[write({
+					success: payload.success,
+					patient: {
+						name: payload.patient.name,
+						mrn: payload.patient.mrn
+					},
+					timestamp: payload.timestamp,
+					totalMedications: payload.totalMedications,
+					medications: payload.medications,
+					adherence: {
+						overallScore: payload.adherence.overallScore,
+						insulinAdherence: payload.adherence.insulinAdherence,
+						oralMedAdherence: payload.adherence.oralMedAdherence,
+						missedDoses: payload.adherence.missedDoses,
+						notes: payload.adherence.notes
+					}
+				}, 'application/json', {'indent': false})]" />
 			</mcp:responses>
 		</mcp:tool-listener>
 
@@ -520,7 +594,23 @@ output application/json
 				}
 			]]></mcp:parameters-schema>
 			<mcp:responses>
-				<mcp:text-tool-response-content text="#[write(payload, 'application/json')]" />
+				<mcp:text-tool-response-content text="#[write({
+					success: payload.success,
+					alertId: payload.alertId,
+					status: payload.status,
+					timestamp: payload.timestamp,
+					alert: {
+						patient: payload.alert.patient,
+						alertType: payload.alert.alertType,
+						severity: payload.alert.severity,
+						message: payload.alert.message,
+						priorityLevel: payload.alert.priorityLevel,
+						escalation: payload.alert.escalation,
+						notificationsSent: payload.alert.notificationsSent,
+						recommendedActions: payload.alert.recommendedActions,
+						followUp: payload.alert.followUp
+					}
+				}, 'application/json', {'indent': false})]" />
 			</mcp:responses>
 		</mcp:tool-listener>
 
